@@ -1,0 +1,668 @@
+/* JSON Studio tool styles. Colours come from the shared --tk-* tokens only. */
+.js-root {
+  --js-str: var(--tk-success);
+  --js-num: color-mix(in srgb, var(--tk-text) 62%, var(--tk-brand));
+  --js-lit: var(--tk-muted);
+  --js-key: var(--tk-text);
+  --js-add: color-mix(in srgb, var(--tk-success) 20%, transparent);
+  --js-del: color-mix(in srgb, var(--tk-danger) 20%, transparent);
+  --js-chg: color-mix(in srgb, var(--tk-brand) 32%, transparent);
+  --js-err: color-mix(in srgb, var(--tk-danger) 18%, transparent);
+  --js-hit: color-mix(in srgb, var(--tk-brand) 30%, transparent);
+  --js-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  display: grid;
+  gap: 16px;
+  min-width: 0;
+}
+
+.js-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.js-bar .tk-btn {
+  min-height: 44px;
+}
+.js-bar-end {
+  margin-left: auto;
+}
+.js-inline {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--tk-muted);
+}
+.js-inline select,
+.js-inline input[type="text"],
+.js-inline input[type="number"],
+.js-input {
+  min-height: 44px;
+  padding: 6px 12px;
+  border: 1px solid var(--tk-border);
+  border-radius: 999px;
+  background: var(--tk-surface-2);
+  color: var(--tk-text);
+  font: inherit;
+  font-weight: 600;
+  min-width: 0;
+}
+.js-input {
+  width: 100%;
+  border-radius: var(--tk-radius-sm);
+  font-family: var(--js-mono);
+  font-size: 14px;
+}
+.js-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  font-size: 14px;
+  font-weight: 600;
+}
+.js-check input {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--tk-brand);
+}
+
+/* ---------- editor ---------- */
+.js-editor-wrap {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+.js-editor-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.js-editor-label {
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--tk-muted);
+}
+.js-editor {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  height: var(--js-h, 380px);
+  border: 1px solid var(--tk-border);
+  border-radius: var(--tk-radius-sm);
+  background: var(--tk-surface);
+  overflow: hidden;
+  font: 13px/20px var(--js-mono);
+}
+.js-editor:focus-within {
+  outline: 3px solid var(--tk-focus);
+  outline-offset: 1px;
+}
+.js-editor.is-drop {
+  border-color: var(--tk-brand);
+  background: var(--tk-brand-soft);
+}
+.js-gutter {
+  overflow: hidden;
+  padding: 8px 8px 8px 10px;
+  border-right: 1px solid var(--tk-border);
+  background: var(--tk-surface-2);
+  color: var(--tk-muted);
+  text-align: right;
+  user-select: none;
+  min-width: 3.2ch;
+}
+.js-gutter pre {
+  margin: 0;
+  font: inherit;
+}
+.js-viewport {
+  position: relative;
+  min-width: 0;
+  overflow: hidden;
+}
+.js-marker {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 20px;
+  pointer-events: none;
+}
+.js-marker.is-error {
+  background: var(--js-err);
+  border-bottom: 2px wavy var(--tk-danger);
+}
+.js-marker.is-warn {
+  background: var(--js-chg);
+}
+.js-marker.is-hit {
+  background: var(--js-hit);
+}
+.js-editor textarea {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 8px 10px;
+  border: 0;
+  background: transparent;
+  color: var(--tk-text);
+  font: inherit;
+  white-space: pre;
+  overflow: auto;
+  resize: none;
+  tab-size: 2;
+  outline: none;
+}
+.js-editor textarea::placeholder {
+  color: var(--tk-muted);
+}
+.js-status {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+  min-height: 24px;
+  font-size: 14px;
+}
+.js-ok {
+  color: var(--tk-success);
+  font-weight: 700;
+}
+.js-bad {
+  color: var(--tk-danger);
+  font-weight: 700;
+}
+.js-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 13px;
+  color: var(--tk-muted);
+}
+.js-stats b {
+  color: var(--tk-text);
+}
+.js-notice {
+  display: grid;
+  gap: 10px;
+  padding: 12px 16px;
+  border: 1px solid var(--tk-border);
+  border-left: 4px solid var(--tk-brand);
+  border-radius: var(--tk-radius-sm);
+  background: var(--tk-surface-2);
+  font-size: 14px;
+}
+.js-notice.is-error {
+  border-left-color: var(--tk-danger);
+}
+.js-notice p {
+  margin: 0;
+}
+.js-notice ul {
+  margin: 0;
+  padding-left: 18px;
+  display: grid;
+  gap: 2px;
+}
+.js-code {
+  font-family: var(--js-mono);
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+.js-del {
+  background: var(--js-del);
+}
+.js-ins {
+  background: var(--js-add);
+}
+.js-small {
+  font-size: 13px;
+  color: var(--tk-muted);
+}
+.js-loading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+/* ---------- tree ---------- */
+.js-tree-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.js-tree {
+  position: relative;
+  height: var(--js-tree-h, 440px);
+  overflow: auto;
+  border: 1px solid var(--tk-border);
+  border-radius: var(--tk-radius-sm);
+  background: var(--tk-surface);
+  font: 13px/28px var(--js-mono);
+}
+.js-tree:focus-visible {
+  outline: 3px solid var(--tk-focus);
+  outline-offset: 1px;
+}
+.js-tree-inner {
+  position: relative;
+  min-width: max-content;
+}
+.js-row {
+  position: absolute;
+  left: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 28px;
+  padding-right: 12px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.js-row:hover {
+  background: var(--tk-surface-2);
+}
+.js-row.is-selected {
+  background: var(--tk-brand-soft);
+  box-shadow: inset 3px 0 0 var(--tk-brand);
+}
+.js-row.is-match .js-key {
+  background: var(--js-hit);
+  border-radius: 3px;
+}
+.js-twisty {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--tk-muted);
+  font: inherit;
+  cursor: pointer;
+}
+.js-twisty:hover {
+  background: var(--tk-border);
+  color: var(--tk-text);
+}
+.js-twisty-gap {
+  flex: none;
+  width: 24px;
+}
+.js-key {
+  color: var(--js-key);
+  font-weight: 700;
+}
+.js-index {
+  color: var(--tk-muted);
+}
+.js-v-string {
+  color: var(--js-str);
+}
+.js-v-number {
+  color: var(--js-num);
+}
+.js-v-boolean,
+.js-v-null {
+  color: var(--js-lit);
+  font-style: italic;
+}
+.js-badge {
+  flex: none;
+  padding: 0 7px;
+  border: 1px solid var(--tk-border);
+  border-radius: 999px;
+  color: var(--tk-muted);
+  font: 700 10px/16px var(--tk-body);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.js-count {
+  color: var(--tk-muted);
+  font-size: 12px;
+}
+.js-selected {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+}
+
+/* ---------- tables / lists ---------- */
+.js-table-wrap {
+  max-height: 480px;
+  overflow: auto;
+  border: 1px solid var(--tk-border);
+  border-radius: var(--tk-radius-sm);
+}
+.js-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+.js-table th,
+.js-table td {
+  padding: 6px 12px;
+  border-bottom: 1px solid var(--tk-border);
+  text-align: left;
+  vertical-align: top;
+  max-width: 320px;
+  overflow-wrap: anywhere;
+}
+.js-table thead th {
+  position: sticky;
+  top: 0;
+  background: var(--tk-surface-2);
+  z-index: 1;
+  padding: 0;
+}
+.js-th-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  min-height: 44px;
+  padding: 6px 12px;
+  border: 0;
+  background: transparent;
+  color: var(--tk-text);
+  font: inherit;
+  font-weight: 800;
+  text-align: left;
+  cursor: pointer;
+}
+.js-th-btn:hover {
+  background: var(--tk-border);
+}
+.js-table td.is-missing {
+  color: var(--tk-muted);
+}
+.js-table td.is-number {
+  color: var(--js-num);
+}
+.js-table td.is-null {
+  color: var(--js-lit);
+  font-style: italic;
+}
+.js-list {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  max-height: 440px;
+  overflow: auto;
+}
+.js-list li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 10px;
+  padding: 8px 12px;
+  border: 1px solid var(--tk-border);
+  border-radius: var(--tk-radius-sm);
+  background: var(--tk-surface);
+  font-size: 13px;
+}
+.js-list li.is-active {
+  border-color: var(--tk-text);
+}
+.js-list .js-path {
+  font-family: var(--js-mono);
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+.js-chip {
+  flex: none;
+  min-width: 22px;
+  padding: 0 8px;
+  border-radius: 999px;
+  text-align: center;
+  font: 800 12px/20px var(--js-mono);
+  color: var(--tk-text);
+}
+.js-chip.is-add {
+  background: var(--js-add);
+}
+.js-chip.is-remove {
+  background: var(--js-del);
+}
+.js-chip.is-replace {
+  background: var(--js-chg);
+}
+.js-linkbtn {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-color: var(--tk-brand);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+  cursor: pointer;
+  min-height: 28px;
+}
+
+/* ---------- panes, diff views ---------- */
+.js-two {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+  min-width: 0;
+}
+@media (min-width: 900px) {
+  .js-two {
+    grid-template-columns: 1fr 1fr;
+  }
+  .js-two.is-wide-left {
+    grid-template-columns: 1.1fr 1fr;
+  }
+}
+.js-panel {
+  display: grid;
+  gap: 10px;
+  min-width: 0;
+  padding: 16px;
+  border: 1px solid var(--tk-border);
+  border-radius: var(--tk-radius-sm);
+  background: var(--tk-surface);
+}
+.js-panel > h3 {
+  margin: 0;
+  font-size: 1rem;
+}
+.js-sbs {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+@media (min-width: 900px) {
+  .js-sbs {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+.js-pre {
+  max-height: 440px;
+  margin: 0;
+  overflow: auto;
+  border: 1px solid var(--tk-border);
+  border-radius: var(--tk-radius-sm);
+  background: var(--tk-surface);
+  font: 13px/20px var(--js-mono);
+}
+.js-pre-line {
+  display: block;
+  min-height: 20px;
+  padding: 0 10px;
+  white-space: pre;
+}
+.js-pre-line::before {
+  content: attr(data-n);
+  display: inline-block;
+  width: 4ch;
+  margin-right: 12px;
+  color: var(--tk-muted);
+  text-align: right;
+  user-select: none;
+}
+.js-pre-line.is-add {
+  background: var(--js-add);
+}
+.js-pre-line.is-remove {
+  background: var(--js-del);
+}
+.js-pre-line.is-replace {
+  background: var(--js-chg);
+}
+.js-pre-line.is-active {
+  box-shadow: inset 3px 0 0 var(--tk-text);
+}
+.js-pre-line.is-blank::after {
+  content: " ";
+}
+
+/* ---------- code output ---------- */
+.js-out {
+  max-height: 520px;
+  margin: 0;
+  padding: 14px;
+  overflow: auto;
+  border: 1px solid var(--tk-border);
+  border-radius: var(--tk-radius-sm);
+  background: var(--tk-surface-2);
+  font: 13px/1.55 var(--js-mono);
+  white-space: pre;
+  tab-size: 4;
+}
+.js-hl-k {
+  color: var(--js-num);
+  font-weight: 700;
+}
+.js-hl-t {
+  color: var(--js-key);
+  font-weight: 700;
+}
+.js-hl-s {
+  color: var(--js-str);
+}
+.js-hl-c {
+  color: var(--tk-muted);
+  font-style: italic;
+}
+.js-hl-n {
+  color: var(--js-num);
+}
+.js-samples {
+  display: grid;
+  gap: 12px;
+}
+.js-seg {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 4px;
+  border: 1px solid var(--tk-border);
+  border-radius: 999px;
+  background: var(--tk-surface-2);
+}
+.js-seg button {
+  min-height: 40px;
+  padding: 6px 16px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--tk-muted);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.js-seg button[aria-pressed="true"] {
+  background: var(--tk-ink);
+  color: var(--tk-ink-text);
+}
+.js-hist {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.js-hist button {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-height: 36px;
+  padding: 4px 12px;
+  border: 1px solid var(--tk-border);
+  border-radius: 999px;
+  background: var(--tk-surface-2);
+  color: var(--tk-text);
+  font: 13px var(--js-mono);
+  cursor: pointer;
+}
+.js-caret {
+  margin: 0;
+  overflow: auto;
+  font: 13px/1.4 var(--js-mono);
+  color: var(--tk-danger);
+}
+.js-details summary {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  font-weight: 700;
+  cursor: pointer;
+}
+.js-cheat {
+  display: grid;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 13px;
+}
+.js-cheat li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0 12px;
+}
+@media (min-width: 640px) {
+  .js-cheat li {
+    grid-template-columns: minmax(0, 15rem) minmax(0, 1fr);
+  }
+}
+.js-cheat code {
+  font-family: var(--js-mono);
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+.js-cheat button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--tk-text);
+  text-align: left;
+  cursor: pointer;
+  text-decoration: underline;
+  text-decoration-color: var(--tk-brand);
+  text-decoration-thickness: 2px;
+  font: inherit;
+}

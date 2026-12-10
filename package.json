@@ -1,0 +1,43 @@
+{
+  "name": "jsonstudio",
+  "version": "1.0.0",
+  "private": true,
+  "sideEffects": [
+    "*.css"
+  ],
+  "description": "JSON & Data Converter: free browser-only tools (jsonbench.netlify.app)",
+  "scripts": {
+    "dev": "next dev -p 4028",
+    "build": "next build && node scripts/fix-export.mjs",
+    "start": "npx serve out",
+    "typecheck": "tsc --noEmit -p .",
+    "test": "node --experimental-strip-types --test \"lib/**/*.test.ts\" \"shared/**/*.test.ts\"",
+    "lint": "eslint .",
+    "bundle:check": "node scripts/check-bundle.mjs"
+  },
+  "imports": {
+    "#shared/core": "./shared/core/index.ts",
+    "#shared/seo": "./shared/seo/index.ts",
+    "#shared/ui": "./shared/ui/index.ts",
+    "#shared/ui/styles.css": "./shared/ui/styles.css"
+  },
+  "engines": {
+    "node": ">=22.18"
+  },
+  "dependencies": {
+    "fflate": "^0.8.2",
+    "next": "16.4.6",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^24",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^9.39.5",
+    "eslint-config-next": "^16.4.6",
+    "prettier": "^3.10.1",
+    "typescript": "^5",
+    "typescript-eslint": "^8.74.0"
+  }
+}
