@@ -32,7 +32,7 @@ export const CATALOG_SITES: readonly CatalogSite[] = [
   {
     "slug": "pixelkit",
     "name": "Image Tools",
-    "domain": "pixelkit.netlify.app",
+    "domain": "toolvanta-pixelkit.netlify.app",
     "categoryKey": "A",
     "categoryName": "Image"
   },
@@ -53,7 +53,7 @@ export const CATALOG_SITES: readonly CatalogSite[] = [
   {
     "slug": "dockit",
     "name": "Business Document Maker",
-    "domain": "dockit.netlify.app",
+    "domain": "toolvanta-dockit.netlify.app",
     "categoryKey": "B",
     "categoryName": "PDF & Documents"
   },
@@ -67,7 +67,7 @@ export const CATALOG_SITES: readonly CatalogSite[] = [
   {
     "slug": "printkit",
     "name": "Printables",
-    "domain": "printkit.netlify.app",
+    "domain": "toolvanta-printkit.netlify.app",
     "categoryKey": "B",
     "categoryName": "PDF & Documents"
   },
@@ -88,14 +88,14 @@ export const CATALOG_SITES: readonly CatalogSite[] = [
   {
     "slug": "codeconvert",
     "name": "Developer Code Converters",
-    "domain": "codeconvert.netlify.app",
+    "domain": "toolvanta-codeconvert.netlify.app",
     "categoryKey": "C",
     "categoryName": "Developer & Data"
   },
   {
     "slug": "devutils",
     "name": "Developer and Text Utilities",
-    "domain": "devutils.netlify.app",
+    "domain": "toolvanta-devutils.netlify.app",
     "categoryKey": "C",
     "categoryName": "Developer & Data"
   },
@@ -109,63 +109,63 @@ export const CATALOG_SITES: readonly CatalogSite[] = [
   {
     "slug": "moneycalc",
     "name": "Money Planner",
-    "domain": "moneycalc.netlify.app",
+    "domain": "toolvanta-moneycalc.netlify.app",
     "categoryKey": "D",
     "categoryName": "Money & Business"
   },
   {
     "slug": "salarycalc",
     "name": "Salary, HR and Work Tools",
-    "domain": "salarycalc.netlify.app",
+    "domain": "toolvanta-salarycalc.netlify.app",
     "categoryKey": "D",
     "categoryName": "Money & Business"
   },
   {
     "slug": "shopcalc",
     "name": "Shop Calculators",
-    "domain": "shopcalc.netlify.app",
+    "domain": "toolvanta-shopcalc.netlify.app",
     "categoryKey": "D",
     "categoryName": "Money & Business"
   },
   {
     "slug": "buildcalc",
     "name": "Construction Calculator",
-    "domain": "buildcalc.netlify.app",
+    "domain": "toolvanta-buildcalc.netlify.app",
     "categoryKey": "E",
     "categoryName": "Home, Building & Farm"
   },
   {
     "slug": "homecalc",
     "name": "Home Interior and Moving",
-    "domain": "homecalc.netlify.app",
+    "domain": "toolvanta-homecalc.netlify.app",
     "categoryKey": "E",
     "categoryName": "Home, Building & Farm"
   },
   {
     "slug": "solarcalc",
     "name": "Energy and Solar",
-    "domain": "solarcalc.netlify.app",
+    "domain": "toolvanta-solarcalc.netlify.app",
     "categoryKey": "E",
     "categoryName": "Home, Building & Farm"
   },
   {
     "slug": "farmcalc",
     "name": "Agriculture Tools",
-    "domain": "farmcalc.netlify.app",
+    "domain": "toolvanta-farmcalc.netlify.app",
     "categoryKey": "E",
     "categoryName": "Home, Building & Farm"
   },
   {
     "slug": "dailycalc",
     "name": "Everyday Calculators",
-    "domain": "dailycalc.netlify.app",
+    "domain": "toolvanta-dailycalc.netlify.app",
     "categoryKey": "F",
     "categoryName": "Everyday, Student & Urdu"
   },
   {
     "slug": "studentkit",
     "name": "Student Tools",
-    "domain": "studentkit.netlify.app",
+    "domain": "toolvanta-studentkit.netlify.app",
     "categoryKey": "F",
     "categoryName": "Everyday, Student & Urdu"
   },
@@ -179,7 +179,7 @@ export const CATALOG_SITES: readonly CatalogSite[] = [
   {
     "slug": "tripkit",
     "name": "Travel and Umrah",
-    "domain": "tripkit.netlify.app",
+    "domain": "toolvanta-tripkit.netlify.app",
     "categoryKey": "F",
     "categoryName": "Everyday, Student & Urdu"
   }
